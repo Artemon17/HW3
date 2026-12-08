@@ -1,0 +1,19 @@
+# Go
+/vendor/
+/bin/
+*.exe
+*.out
+
+# Environment
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# Runtime data
+data/
+*.log
+
+# OS
+.DS_Store
