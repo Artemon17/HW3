@@ -1,0 +1,42 @@
+services:
+  gateway:
+    build: ./gateway
+    container_name: hw3-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      STORAGE_URL: http://storage:8081
+      ANALYZER_URL: http://analyzer:8082
+    volumes:
+      - gateway-data:/app/data
+    depends_on:
+      - storage
+      - analyzer
+    restart: unless-stopped
+
+  storage:
+    build: ./storage
+    container_name: hw3-storage
+    ports:
+      - "8081:8081"
+    volumes:
+      - storage-data:/app/data
+    restart: unless-stopped
+
+  analyzer:
+    build: ./analyzer
+    container_name: hw3-analyzer
+    ports:
+      - "8082:8082"
+    environment:
+      STORAGE_URL: http://storage:8081
+    volumes:
+      - analyzer-data:/app/data
+    depends_on:
+      - storage
+    restart: unless-stopped
+
+volumes:
+  gateway-data:
+  storage-data:
+  analyzer-data:
