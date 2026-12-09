@@ -7,6 +7,7 @@ func newRouter() http.Handler {
 
 	mux.HandleFunc("/health", healthHandler)
 	mux.HandleFunc("/analyze", analyzeHandler)
+	mux.HandleFunc("/reports/{id}/view", getReportViewHandler)
 	mux.HandleFunc("/reports/", getReportHandler)
 
 	return mux

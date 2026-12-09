@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"log"
 	"net/http"
 	"os"
 	"strings"
@@ -57,6 +58,7 @@ func analyzeHandler(w http.ResponseWriter, r *http.Request) {
 
 	report, err := analyzeArtifact(request.ArtifactID)
 	if err != nil {
+		log.Printf("Could not analyze artifact %s: %v", request.ArtifactID, err)
 		writeJSON(w, http.StatusBadGateway, APIResponse{
 			Status:  "error",
 			Message: "Could not analyze artifact",
@@ -65,6 +67,7 @@ func analyzeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := saveReport(report); err != nil {
+		log.Printf("Could not save report: %v", err)
 		writeJSON(w, http.StatusInternalServerError, APIResponse{
 			Status:  "error",
 			Message: "Could not save analysis report",
